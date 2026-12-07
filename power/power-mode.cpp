@@ -36,6 +36,7 @@ int open_ts_input() {
                 strcat(absolute_path, ent->d_name);
 
                 fd = open(absolute_path, O_RDWR);
+                if (fd < 0) continue;
                 if (ioctl(fd, EVIOCGNAME(sizeof(name) - 1), &name) > 0) {
                     if (strcmp(name, "fts") == 0 || strcmp(name, "goodix_ts") == 0 ||
                             strcmp(name, "NVTCapacitiveTouchScreen") == 0)
