@@ -461,8 +461,7 @@ PRODUCT_PACKAGES += \
     libjson:64 \
     libjsoncpp.vendor \
     libqti_vndfwk_detect.vendor:64 \
-    libqti_vndfwk_detect_vendor:64 \
-    libvndfwk_detect_jni.qti.vendor:64
+    libqti_vndfwk_detect_vendor:64
 
 # QTI service tracker
 PRODUCT_PACKAGES += \
