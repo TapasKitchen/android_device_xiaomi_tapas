@@ -35,8 +35,6 @@ public class BootCompletedReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(final Context context, Intent intent) {
-        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
-
         DisplayUtils.updateRefreshRateSettings(context);
         DiracUtils.initialize(context);
     }
