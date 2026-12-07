@@ -69,7 +69,7 @@ void load_redmi_properties(string hwname) {
     string description;
 
     if (hwname == "tapas") {
-	    device_name = "tapas";
+        device_name = "tapas";
         model = "23021RAAEG";
         mod_device = "tapas_global";
         fingerprint = "Redmi/tapas_global/tapas:15/AQ3A.240829.003/OS2.0.205.0.VMTMIXM:user/release-keys";
@@ -79,7 +79,10 @@ void load_redmi_properties(string hwname) {
         model = "23021RAA2Y";
         mod_device = "topaz_global";
         fingerprint = "Redmi/topaz_global/topaz:15/AQ3A.240829.003/OS2.0.204.0.VMGMIXM:user/release-keys";
-        description = "tapas_global-user 15 AQ3A.240829.003 OS2.0.204.0.VMGMIXM release-keys";
+        description = "topaz_global-user 15 AQ3A.240829.003 OS2.0.204.0.VMGMIXM release-keys";
+    } else {
+        // Unknown hwname: keep the build's own props instead of blanking them
+        return;
     }
 
     // Set additional properties
@@ -113,14 +116,7 @@ void vendor_load_properties() {
     struct sysinfo sys;
     sysinfo(&sys);
 
-    if (sys.totalram > 6144ull * 1024 * 1024) {    // Check if RAM is more than 6 GB
-        heapstartsize = "16m";
-        heapgrowthlimit = "256m";
-        heapsize = "512m";
-        heaptargetutilization = "0.5";
-        heapminfree = "8m";
-        heapmaxfree = "32m";
-    } else if (sys.totalram >= 4096ull * 1024 * 1024) {    // Check if RAM is more than 4 GB
+    if (sys.totalram >= 4096ull * 1024 * 1024) {    // 4 GB or more
         heapstartsize = "16m";
         heapgrowthlimit = "256m";
         heapsize = "512m";
