@@ -28,7 +28,7 @@ public final class DiracUtils {
 
     public static void initialize(Context context) {
         if (!mInitialized) {
-            mContext = context;
+            mContext = context.getApplicationContext();
             mDiracSound = new DiracSound(0, 0);
             mInitialized = true;
         }
