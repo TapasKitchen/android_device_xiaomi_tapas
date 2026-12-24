@@ -744,6 +744,10 @@ vendor/firmware/sipa.bin
 vendor/firmware/st21nfc_fw.bin
 vendor/firmware/st21nfc_fw7.bin
 vendor/firmware/venus.mbn
+vendor/firmware/venus_4mb.mbn
+vendor/firmware/venus_4mb_unsigned.mbn
+vendor/firmware/venus_4mb_v6.mbn
+vendor/firmware/venus_4mb_v7.mbn
 vendor/firmware/venus_unsigned.mbn
 vendor/firmware/venus_v6.mbn
 vendor/firmware/venus_v7.mbn
