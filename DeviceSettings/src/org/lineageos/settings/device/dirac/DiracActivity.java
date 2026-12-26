@@ -17,8 +17,11 @@
 package org.lineageos.settings.device.dirac;
 
 import android.os.Bundle;
+import android.widget.Toast;
 
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
+
+import org.lineageos.settings.device.R;
 
 public class DiracActivity extends CollapsingToolbarBaseActivity {
 
@@ -26,7 +29,15 @@ public class DiracActivity extends CollapsingToolbarBaseActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+        // The fragment needs the effect, and super.onCreate() may restore the fragment
+        final boolean ready = DiracUtils.initialize(this);
+        super.onCreate(ready ? savedInstanceState : null);
+
+        if (!ready) {
+            Toast.makeText(this, R.string.dirac_unavailable, Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
 
         getFragmentManager().beginTransaction().replace(com.android.settingslib.collapsingtoolbar.R.id.content_frame,
                 new DiracSettingsFragment(), TAG_DIRAC).commit();

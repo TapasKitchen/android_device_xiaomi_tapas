@@ -27,6 +27,7 @@
     <string name="dirac_enable">Habilitar el potenciador de sonido</string>
     <string name="dirac_title">Potenciador de sonido Dirac</string>
     <string name="dirac_summary">Configura plantillas, tipo de auriculares y más</string>
+    <string name="dirac_unavailable">Dirac no está disponible en este momento. Inténtalo más tarde.</string>
     <string name="dirac_headset_title">Tipo de auriculares</string>
     <string name="dirac_preset_title">Plantillas de sonido</string>
 

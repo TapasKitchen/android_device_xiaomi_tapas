@@ -18,19 +18,48 @@ package org.lineageos.settings.device.dirac;
 
 import android.content.Context;
 import android.media.AudioManager;
-
+import android.os.Handler;
+import android.util.Log;
 
 public final class DiracUtils {
 
+    private static final String TAG = "DiracUtils";
+
+    private static final int BOOT_ATTEMPTS = 10;
+    private static final long BOOT_RETRY_DELAY_MS = 3000;
+
     protected static DiracSound mDiracSound;
-    private static boolean mInitialized;
     private static Context mContext;
 
-    public static void initialize(Context context) {
-        if (!mInitialized) {
-            mContext = context.getApplicationContext();
+    /**
+     * Creates the effect. It keeps its own settings, so this also brings them back.
+     *
+     * @return false if the audio server could not create it, for example early in boot.
+     */
+    public static boolean initialize(Context context) {
+        if (mDiracSound != null) {
+            return true;
+        }
+        mContext = context.getApplicationContext();
+        try {
             mDiracSound = new DiracSound(0, 0);
-            mInitialized = true;
+        } catch (RuntimeException e) {
+            // The only way AudioEffect reports a failed creation
+            Log.w(TAG, "Cannot create the Dirac effect", e);
+            return false;
+        }
+        return true;
+    }
+
+    /** The audio server may not be ready at LOCKED_BOOT_COMPLETED, so try again later. */
+    public static void initializeOnBoot(Context context) {
+        initializeOnBoot(context.getApplicationContext(), BOOT_ATTEMPTS);
+    }
+
+    private static void initializeOnBoot(Context context, int attempts) {
+        if (!initialize(context) && attempts > 1) {
+            Handler.getMain().postDelayed(() -> initializeOnBoot(context, attempts - 1),
+                    BOOT_RETRY_DELAY_MS);
         }
     }
 

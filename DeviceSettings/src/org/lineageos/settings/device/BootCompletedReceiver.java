@@ -36,6 +36,6 @@ public class BootCompletedReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(final Context context, Intent intent) {
         DisplayUtils.updateRefreshRateSettings(context);
-        DiracUtils.initialize(context);
+        DiracUtils.initializeOnBoot(context);
     }
 }
