@@ -28,7 +28,6 @@ import android.os.Handler;
 import androidx.preference.PreferenceManager;
 
 import org.lineageos.settings.device.Constants;
-import org.lineageos.settings.device.dirac.DiracUtils;
 import org.lineageos.settings.device.utils.DisplayUtils;
 
 public class BootCompletedReceiver extends BroadcastReceiver {
@@ -36,6 +35,5 @@ public class BootCompletedReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(final Context context, Intent intent) {
         DisplayUtils.updateRefreshRateSettings(context);
-        DiracUtils.initializeOnBoot(context);
     }
 }
