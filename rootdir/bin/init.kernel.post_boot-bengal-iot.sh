@@ -99,29 +99,6 @@ function configure_memory_parameters() {
     # Disable periodic kcompactd wakeups. We do not use THP, so having many
     # huge pages is not as necessary.
     echo 0 > /proc/sys/vm/compaction_proactiveness
-
-    # With THP enabled, the kernel greatly increases min_free_kbytes over its
-    # default value. Disable THP to prevent resetting of min_free_kbytes
-    # value during online/offline pages.
-
-    if [ -f /sys/kernel/mm/transparent_hugepage/enabled ]; then
-		echo never > /sys/kernel/mm/transparent_hugepage/enabled
-    fi
-
-    MemTotalStr=`cat /proc/meminfo | grep MemTotal`
-    MemTotal=${MemTotalStr:16:8}
-    let RamSizeGB="( $MemTotal / 1048576 ) + 1"
-
-    # Set the min_free_kbytes to standard kernel value
-    if [ $RamSizeGB -ge 8 ]; then
-		echo 11584 > /proc/sys/vm/min_free_kbytes
-    elif [ $RamSizeGB -ge 4 ]; then
-		echo 8192 > /proc/sys/vm/min_free_kbytes
-    elif [ $RamSizeGB -ge 2 ]; then
-		echo 5792 > /proc/sys/vm/min_free_kbytes
-    else
-		echo 4096 > /proc/sys/vm/min_free_kbytes
-    fi
 }
 
 function start_hbtp()

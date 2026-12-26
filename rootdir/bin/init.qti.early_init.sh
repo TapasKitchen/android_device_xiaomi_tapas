@@ -60,3 +60,28 @@ elif [ "$soc_id" -eq 585 ]; then
     setprop ro.vendor.qti.soc_model SG4150P
     setprop vendor.audio.gaming.enabled true
 fi
+
+# With THP enabled, the kernel greatly increases min_free_kbytes over its
+# default value. Disable THP to prevent resetting of min_free_kbytes
+# value during online/offline pages.
+# Do it before Android starts: extra_free_kbytes.sh calculates
+# watermark_scale_factor from this reserve, and lmkd keeps using the
+# watermarks it has read for up to 60 seconds.
+if [ -f /sys/kernel/mm/transparent_hugepage/enabled ]; then
+    echo never > /sys/kernel/mm/transparent_hugepage/enabled
+fi
+
+MemTotalStr=`cat /proc/meminfo | grep MemTotal`
+MemTotal=${MemTotalStr:16:8}
+let RamSizeGB="( $MemTotal / 1048576 ) + 1"
+
+# Set the min_free_kbytes to standard kernel value
+if [ $RamSizeGB -ge 8 ]; then
+    echo 11584 > /proc/sys/vm/min_free_kbytes
+elif [ $RamSizeGB -ge 4 ]; then
+    echo 8192 > /proc/sys/vm/min_free_kbytes
+elif [ $RamSizeGB -ge 2 ]; then
+    echo 5792 > /proc/sys/vm/min_free_kbytes
+else
+    echo 4096 > /proc/sys/vm/min_free_kbytes
+fi
