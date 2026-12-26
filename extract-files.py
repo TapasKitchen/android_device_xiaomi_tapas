@@ -47,6 +47,23 @@ blob_fixups: blob_fixups_user_type = {
     ('vendor/lib64/libqcrilNr.so', 'vendor/lib64/libril-db.so', 'vendor/etc/qcril_database/upgrade/config/6.0_config.sql'): blob_fixup()
         .binary_regex_replace(rb'persist\.vendor\.radio\.poweron_opt', rb'persist.vendor.radio.poweron_ign'),
 
+    # Read the ALAC header in big-endian order, as AOSP and Media3 send it.
+    'vendor/lib64/libqc2audio_swaudiocodec.so': blob_fixup()
+        .sig_replace(
+            'C8 02 40 B9 68 03 00 B9 C8 12 40 39 68 13 00 39 '
+            'C8 16 40 39 68 17 00 39 C8 1A 40 39 68 1B 00 39 '
+            'C8 1E 40 39 68 1F 00 39 C8 22 40 39 68 23 00 39 '
+            'C8 26 40 39 68 27 00 39 C8 16 40 79 68 17 00 79 '
+            'C8 0E 40 B9 68 0F 00 B9 C8 12 40 B9 68 13 00 B9 '
+            'C8 16 40 B9 68 17 00 B9',
+            'C8 02 40 B9 08 09 C0 5A 68 03 00 B9 C8 42 40 F8 '
+            '68 43 00 F8 C8 16 40 79 08 05 C0 5A 68 17 00 79 '
+            'C8 0E 40 B9 08 09 C0 5A 68 0F 00 B9 C8 12 40 B9 '
+            '08 09 C0 5A 68 13 00 B9 C8 16 40 B9 08 09 C0 5A '
+            '68 17 00 B9 1F 20 03 D5 1F 20 03 D5 1F 20 03 D5 '
+            '1F 20 03 D5 1F 20 03 D5',
+        ),
+
     'vendor/lib64/vendor.libdpmframework.so': blob_fixup()
         .add_needed('libhidlbase_shim.so'),
 
