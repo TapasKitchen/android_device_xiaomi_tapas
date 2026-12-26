@@ -178,6 +178,19 @@ service gki.modprobe /vendor/bin/system_dlkm_modprobe.sh
     seclabel u:r:vendor_modprobe:s0
     oneshot
 
+# The HALs start at "boot". Give the drivers a limited time to load before that.
+on early-boot
+    exec_start vendor.modprobe_wait
+
+service vendor.modprobe_wait /vendor/bin/vendor_modprobe.sh --wait
+    class main
+    user root
+    group root system
+    disabled
+    seclabel u:r:vendor_modprobe:s0
+    oneshot
+    timeout_period 20
+
 service vendor.modprobe /vendor/bin/vendor_modprobe.sh
     class main
     user root

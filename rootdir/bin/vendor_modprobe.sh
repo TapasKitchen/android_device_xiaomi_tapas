@@ -10,6 +10,22 @@ VENDOR_DLKM_DIR="/vendor_dlkm/lib/modules"
 
 MODPROBE="/vendor/bin/modprobe"
 
+# "--wait": give the other run time to load the drivers, 50 checks of 0.2 seconds.
+# Always ends with success, so that the boot goes on whatever happened.
+if [ "$1" = "--wait" ]; then
+	tries=0
+	while [ "$(getprop vendor.all.modules.ready)" != "1" ]; do
+		if [ ${tries} -ge 50 ]; then
+			echo "vendor_modprobe: drivers not ready after ${tries} checks, going on" > /dev/kmsg
+			exit 0
+		fi
+		tries=$((tries + 1))
+		sleep 0.2
+	done
+	echo "vendor_modprobe: drivers ready after ${tries} checks" > /dev/kmsg
+	exit 0
+fi
+
 # vendor modules partition could be /vendor/lib/modules or /vendor_dlkm/lib/modules
 POSSIBLE_DIRS="${VENDOR_DLKM_DIR} ${VENDOR_DIR}"
 audio_arch=`getprop ro.boot.audio`
@@ -49,7 +65,16 @@ do
 	fi
 	# load modules individually in case one of them fails to init
 	for module in ${other_modules}; do
-		( ${MODPROBE} -b -d ${dir} -a ${module} > /dev/null ) &
+		(
+			${MODPROBE} -b -d ${dir} -a ${module} > /dev/null && exit
+			echo "vendor_modprobe: ${module} failed, trying again" > /dev/kmsg
+			sleep 1
+			if ${MODPROBE} -b -s -d ${dir} -a ${module} > /dev/null ; then
+				echo "vendor_modprobe: ${module} loaded on the second try" > /dev/kmsg
+			else
+				echo "vendor_modprobe: ${module} failed twice" > /dev/kmsg
+			fi
+		) &
 	done
 
 	wait
