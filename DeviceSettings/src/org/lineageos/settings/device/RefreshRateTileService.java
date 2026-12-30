@@ -23,8 +23,6 @@ import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
 import android.view.Display;
 
-import androidx.preference.PreferenceManager;
-
 import org.lineageos.settings.device.R;
 
 import java.util.ArrayList;
@@ -84,10 +82,6 @@ public class RefreshRateTileService extends TileService {
         float rate = availableRates.get(activeRateMin);
         Settings.System.putFloat(context.getContentResolver(), KEY_MIN_REFRESH_RATE, rate);
         Settings.System.putFloat(context.getContentResolver(), KEY_PEAK_REFRESH_RATE, rate);
-        // Save it too, or BootCompletedReceiver puts the old rate back on reboot
-        PreferenceManager.getDefaultSharedPreferences(context).edit()
-                .putString(Constants.KEY_REFRESH_RATE_CONFIG, (int) rate + "-" + (int) rate)
-                .apply();
     }
 
     private void updateTileView() {

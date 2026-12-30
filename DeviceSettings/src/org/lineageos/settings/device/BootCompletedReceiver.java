@@ -34,6 +34,13 @@ public class BootCompletedReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(final Context context, Intent intent) {
-        DisplayUtils.updateRefreshRateSettings(context);
+        // Android keeps the rate itself. Only fill it in when nothing is stored yet,
+        // or a rate chosen in Settings > Display is lost on every boot.
+        if (Settings.System.getString(context.getContentResolver(),
+                    Settings.System.MIN_REFRESH_RATE) == null
+                && Settings.System.getString(context.getContentResolver(),
+                    Settings.System.PEAK_REFRESH_RATE) == null) {
+            DisplayUtils.updateRefreshRateSettings(context);
+        }
     }
 }
