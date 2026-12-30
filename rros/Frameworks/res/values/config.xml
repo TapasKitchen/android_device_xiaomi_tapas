@@ -808,6 +808,12 @@
           <item>/sys/class/qcom-battery/quick_charge_type;3</item>
      </string-array>
 
+    <!-- The same for ROMs that read single values: Lunaris, AxionOS and Evolution X.
+         They only look at them when one of the config_has*Charger values is true. -->
+    <bool name="config_hasTurboPowerCharger">true</bool>
+    <string name="config_oemFastChargerStatusPath" translatable="false">/sys/class/qcom-battery/quick_charge_type</string>
+    <string name="config_oemFastChargerStatusValue" translatable="false">3</string>
+
     <!-- Vibrator pattern for feedback about touching a virtual key -->
     <integer-array name="config_virtualKeyVibePattern">
         <item>0</item>
