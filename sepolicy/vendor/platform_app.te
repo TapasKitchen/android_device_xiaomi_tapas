@@ -1,0 +1,2 @@
+# FPS info tile and overlay in SystemUI
+allow platform_app vendor_sysfs_graphics:file r_file_perms;
