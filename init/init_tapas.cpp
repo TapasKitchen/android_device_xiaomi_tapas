@@ -70,7 +70,16 @@ void load_redmi_properties(string hwname) {
 
     if (hwname == "tapas") {
         device_name = "tapas";
-        model = "23021RAAEG";
+        // Same table as /odm/etc/<sku>_build.prop in the stock ROM. Some skus end in "_ss".
+        string sku = GetProperty("ro.boot.product.hardware.sku", "");
+        if (sku.rfind("m7in", 0) == 0)
+            model = "23021RAAEI";
+        else if (sku.rfind("um7in", 0) == 0)
+            model = "23027RAD4I";
+        else if (sku.rfind("m7l", 0) == 0)
+            model = "23028RA60L";
+        else
+            model = "23021RAAEG";
         mod_device = "tapas_global";
         fingerprint = "Redmi/tapas_global/tapas:15/AQ3A.240829.003/OS2.0.210.0.VMTMIXM:user/release-keys";
         description = "tapas_global-user 15 AQ3A.240829.003 OS2.0.210.0.VMTMIXM release-keys";
