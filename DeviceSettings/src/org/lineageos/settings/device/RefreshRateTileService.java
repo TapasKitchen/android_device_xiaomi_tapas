@@ -63,6 +63,8 @@ public class RefreshRateTileService extends TileService {
 
     private int getSettingOf(String key) {
         float rate = Settings.System.getFloat(context.getContentResolver(), key, 60);
+        // Android stores "highest possible" as infinity
+        if (Float.isInfinite(rate)) return availableRates.size() - 1;
         int active = availableRates.indexOf((int) Math.round(rate));
         return Math.max(active, 0);
     }
