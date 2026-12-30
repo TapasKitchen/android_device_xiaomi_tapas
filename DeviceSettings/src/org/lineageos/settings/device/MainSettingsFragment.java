@@ -48,6 +48,19 @@ public class MainSettingsFragment extends PreferenceFragment {
         mPrefRefreshRateInfo = (Preference) findPreference(Constants.KEY_REFRESH_RATE_INFO);
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        // The tile and Settings > Display change the rate too
+        mPrefRefreshRateConfig.setValue(
+                toHz(getCurrentMinHz()) + "-" + toHz(getCurrentMaxHz()));
+    }
+
+    // Android stores "highest possible" as infinity
+    private static int toHz(float rate) {
+        return Math.round(Float.isInfinite(rate) ? Constants.DEFAULT_REFRESH_RATE : rate);
+    }
+
     private Preference.OnPreferenceChangeListener PrefListener =
         new Preference.OnPreferenceChangeListener() {
             @Override
