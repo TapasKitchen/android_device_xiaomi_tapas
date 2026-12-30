@@ -405,6 +405,8 @@ PRODUCT_PACKAGES += \
     Tag
 
 PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.se.omapi.uicc.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_m7n/android.hardware.se.omapi.uicc.xml \
+    frameworks/native/data/etc/android.hardware.se.omapi.uicc.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_um7n/android.hardware.se.omapi.uicc.xml \
     $(LOCAL_PATH)/rootdir/etc/init.topaz.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.topaz.rc
 
 # Overlays
