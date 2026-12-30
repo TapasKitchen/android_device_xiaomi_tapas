@@ -1499,7 +1499,7 @@
         <boolean name="carrier_allow_transfer_ims_call_bool" value="false" />
         <boolean name="carrier_video_crs_supported_bool" value="true" />
         <string-array name="carrier_support_video_service_numbers" num="2">
-            <item value="\ 0532100860086" />
+            <item value="0532100860086" />
             <item value="0201008616" />
         </string-array>
         <boolean name="carrier_support_send_media_configs_to_radio_layer_bool" value="true" />
@@ -1606,7 +1606,7 @@
         <boolean name="carrier_allow_transfer_ims_call_bool" value="false" />
         <boolean name="carrier_video_crs_supported_bool" value="true" />
         <string-array name="carrier_support_video_service_numbers" num="2">
-            <item value="\ 0532100860086" />
+            <item value="0532100860086" />
             <item value="0201008616" />
         </string-array>
         <boolean name="carrier_support_send_media_configs_to_radio_layer_bool" value="true" />
@@ -1727,7 +1727,7 @@
         <boolean name="carrier_allow_transfer_ims_call_bool" value="false" />
         <boolean name="carrier_video_crs_supported_bool" value="true" />
         <string-array name="carrier_support_video_service_numbers" num="2">
-            <item value="\ 0532100860086" />
+            <item value="0532100860086" />
             <item value="0201008616" />
         </string-array>
         <boolean name="carrier_support_send_media_configs_to_radio_layer_bool" value="true" />
@@ -1856,7 +1856,7 @@
         <boolean name="carrier_allow_transfer_ims_call_bool" value="false" />
         <boolean name="carrier_video_crs_supported_bool" value="true" />
         <string-array name="carrier_support_video_service_numbers" num="2">
-            <item value="\ 0532100860086" />
+            <item value="0532100860086" />
             <item value="0201008616" />
         </string-array>
         <boolean name="carrier_support_send_media_configs_to_radio_layer_bool" value="true" />
@@ -1922,7 +1922,7 @@
         <boolean name="carrier_allow_transfer_ims_call_bool" value="false" />
         <boolean name="carrier_video_crs_supported_bool" value="true" />
         <string-array name="carrier_support_video_service_numbers" num="2">
-            <item value="\ 0532100860086" />
+            <item value="0532100860086" />
             <item value="0201008616" />
         </string-array>
         <boolean name="carrier_support_send_media_configs_to_radio_layer_bool" value="true" />
@@ -2127,7 +2127,7 @@
         <boolean name="carrier_allow_transfer_ims_call_bool" value="false" />
         <boolean name="carrier_video_crs_supported_bool" value="true" />
         <string-array name="carrier_support_video_service_numbers" num="2">
-            <item value="\ 0532100860086" />
+            <item value="0532100860086" />
             <item value="0201008616" />
         </string-array>
         <boolean name="carrier_support_send_media_configs_to_radio_layer_bool" value="true" />
@@ -2666,16 +2666,16 @@
             <item value="*7" />
             <item value="*8" />
             <item value="*9" />
-            <item value="\#0" />
-            <item value="\#1" />
-            <item value="\#2" />
-            <item value="\#3" />
-            <item value="\#4" />
-            <item value="\#5" />
-            <item value="\#6" />
-            <item value="\#7" />
-            <item value="\#8" />
-            <item value="\#9" />
+            <item value="#0" />
+            <item value="#1" />
+            <item value="#2" />
+            <item value="#3" />
+            <item value="#4" />
+            <item value="#5" />
+            <item value="#6" />
+            <item value="#7" />
+            <item value="#8" />
+            <item value="#9" />
         </string-array>
     </carrier_config>
     <carrier_config mcc="313" mnc="110">
